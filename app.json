@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Tagesvers – Bibel",
+    "name": "Tagesvers \u2013 Bibel",
     "slug": "bibel-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -22,7 +22,7 @@
       "package": "de.bibelapp.tagesvers"
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -35,10 +35,15 @@
           "imageWidth": 76
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#3E6B5C"
+        }
+      ]
     ],
     "experiments": {
-      "typedRoutes": true,
       "reactCompiler": true
     }
   }

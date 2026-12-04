@@ -146,12 +146,12 @@ export interface FeedGenerator {
  * Endloser Feed: gewichtet nach Themen, ~20 % reiner Zufall für Abwechslung,
  * keine Wiederholung innerhalb der letzten 60 Karten.
  */
-export function createFeed(profil: Profil, favoritenKeys: string[], seed = Date.now()): FeedGenerator {
+export function createFeed(profil: Profil, favoritenKeys: string[], seed = Date.now(), initialRecent: string[] = []): FeedGenerator {
   const rand = seededRandom(seed >>> 0);
   const pool = candidatePool(profil);
   const w = computeWeights(profil, favoritenKeys);
-  const recent: string[] = [];
   const memory = Math.min(60, Math.floor(pool.length / 2));
+  const recent: string[] = initialRecent.slice(-memory);
   return {
     next(n: number) {
       const out: string[] = [];
